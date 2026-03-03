@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизація | Trade Bay</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-gray-100 flex items-center justify-center p-4">
+
+<!-- Background glow -->
+<div class="absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute top-[-150px] left-[-150px] w-[400px] h-[400px] bg-orange-300 opacity-30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-[-150px] right-[-150px] w-[400px] h-[400px] bg-amber-400 opacity-30 rounded-full blur-3xl"></div>
+</div>
+
+<div class="w-full max-w-md">
+
+    <!-- Logo -->
+    <div class="flex justify-center mb-8">
+        <div class="bg-gradient-to-r from-orange-500 to-amber-500 
+                    text-white w-14 h-14 flex items-center justify-center 
+                    rounded-2xl font-bold text-xl shadow-lg">
+            TB
+        </div>
+    </div>
+
+    <!-- Card -->
+    <div class="backdrop-blur-xl bg-white/70 border border-white 
+                shadow-2xl rounded-3xl p-8">
+
+        <h2 class="text-3xl font-extrabold text-center mb-2">
+            Вітаємо 👋
+        </h2>
+
+        <p class="text-center text-gray-500 mb-8 text-sm">
+            Увійдіть до свого акаунту
+        </p>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="space-y-2">
+                <label class="block text-sm font-semibold text-gray-600">
+                    Логін
+                </label>
+
+                <input type="text"
+                    name="username"
+                    required
+                    class="w-full px-4 py-3 rounded-2xl border border-gray-300 bg-white
+                            focus:outline-none focus:ring-2 focus:ring-orange-500
+                            focus:border-orange-500 transition">
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-2">
+                <label class="block text-sm font-semibold text-gray-600">
+                    Пароль
+                </label>
+
+                <input type="password"
+                    name="password"
+                    required
+                    class="w-full px-4 py-3 rounded-2xl border border-gray-300 bg-white
+                            focus:outline-none focus:ring-2 focus:ring-orange-500
+                            focus:border-orange-500 transition">
+            </div>
+
+            <button type="submit"
+                class="w-full bg-gradient-to-r from-orange-500 to-amber-500 
+                    hover:from-orange-600 hover:to-amber-600
+                    text-white font-semibold py-3 rounded-2xl 
+                    shadow-lg hover:shadow-xl 
+                    hover:-translate-y-0.5 
+                    active:scale-95 
+                    transition duration-300">
+                Увійти
+            </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-sm text-gray-500">
+            ФОП Бакалець А.П. © всі права захищено
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

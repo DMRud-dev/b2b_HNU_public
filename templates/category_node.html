@@ -1,0 +1,58 @@
+<li
+    {% if node.id in active_category_ids %}
+        x-data="{ open: true }"
+    {% else %}
+        x-data="{ open: false }"
+    {% endif %}
+    class="mb-1"
+>
+
+    <div class="flex items-center justify-between">
+
+        <a href="?category={{ node.id }}"
+           class="
+           flex-1 px-4 py-2 rounded-xl transition duration-200
+           {% if active_category and node.id == active_category.id %}
+               bg-orange-100 text-orange-600 font-semibold
+           {% elif node.level == 0 %}
+               font-semibold text-gray-800 hover:bg-gray-100
+           {% else %}
+               text-gray-600 hover:bg-gray-50
+           {% endif %}
+           ">
+            {{ node.name }}
+        </a>
+
+        {% if node.get_children %}
+            <button @click="open = !open"
+                    class="px-2 text-gray-400 hover:text-gray-600 transition">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="h-4 w-4 transform transition duration-200"
+                     :class="open ? 'rotate-90' : ''"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        {% endif %}
+    </div>
+
+    {% if node.get_children %}
+        <ul x-show="open"
+            x-collapse
+            class="ml-5 border-l border-gray-200 pl-3 mt-1 space-y-1">
+
+            {% for child in node.get_children %}
+                {% include "category_node.html" with node=child %}
+            {% endfor %}
+
+        </ul>
+    {% endif %}
+
+</li>

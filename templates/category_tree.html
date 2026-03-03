@@ -1,0 +1,5 @@
+<ul class="space-y-1">
+    {% for node in categories %}
+        {% include "category_node.html" with node=node %}
+    {% endfor %}
+</ul>
